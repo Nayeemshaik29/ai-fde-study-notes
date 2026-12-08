@@ -1,0 +1,6 @@
+[asha] Where is my order A100?
+  tool get_order({"order_id":"A100"}) -> {'status': 'shipped', 'eta': '2026-12-11'}
+  Your order A100 has been shipped. You can expect to receive it on December 11, 2026.
+[asha] What is the status of order B200?
+  tool get_order({"order_id":"B200"}) -> {'error': 'order not found'}
+  I apologize, but I could not find the status of order B200. Could you please provide more information or check if the order exists?

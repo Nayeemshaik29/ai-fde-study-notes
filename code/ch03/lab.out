@@ -1,0 +1,227 @@
+Pager usage is off.
+NOTICE:  schema "lab" does not exist, skipping
+DROP SCHEMA
+CREATE SCHEMA
+SET
+=== 1. Schema design ===
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+=== 2. INSERT ===
+INSERT 0 3
+INSERT 0 3
+INSERT 0 4
+ id | status | priority 
+----+--------+----------
+  5 | open   |        3
+(1 row)
+
+INSERT 0 1
+ id |     name      
+----+---------------
+  1 | Acme Bank Ltd
+(1 row)
+
+INSERT 0 1
+=== 3. SELECT: filter, sort, page, aggregate ===
+ id |     title      | priority 
+----+----------------+----------
+  1 | Login fails    |        1
+  5 | Password reset |        3
+  4 | New laptop     |        4
+(3 rows)
+
+ status  | total | avg_priority 
+---------+-------+--------------
+ open    |     3 |         2.67
+ closed  |     1 |         2.00
+ pending |     1 |         3.00
+(3 rows)
+
+=== 4. JOINs ===
+-- INNER: only tickets that have an agent
+ id |     title      | name 
+----+----------------+------
+  1 | Login fails    | Asha
+  2 | Report is slow | Ravi
+  3 | VPN drops      | Asha
+(3 rows)
+
+-- LEFT: every ticket, agent may be NULL
+ id |     title      |   agent    
+----+----------------+------------
+  1 | Login fails    | Asha
+  2 | Report is slow | Ravi
+  3 | VPN drops      | Asha
+  4 | New laptop     | unassigned
+  5 | Password reset | unassigned
+(5 rows)
+
+-- Anti-join: customers with no tickets
+  name   
+---------
+ Initech
+(1 row)
+
+-- FULL: unmatched rows from both sides
+ agent |     title      
+-------+----------------
+ Meera | 
+       | New laptop
+       | Password reset
+(3 rows)
+
+-- CROSS: every combination
+ combinations 
+--------------
+            9
+(1 row)
+
+=== 5. CTE and window function ===
+     name      |    title    | priority 
+---------------+-------------+----------
+ Acme Bank Ltd | Login fails |        1
+ Globex        | VPN drops   |        2
+(2 rows)
+
+=== 6. UPDATE and DELETE (always with WHERE) ===
+ id | status  | agent_id 
+----+---------+----------
+  4 | pending |        3
+(1 row)
+
+UPDATE 1
+ id |   title   
+----+-----------
+  3 | VPN drops
+(1 row)
+
+DELETE 1
+=== 7. NULL is not a value ===
+ eq | is_null | all_rows | rows_with_agent 
+----+---------+----------+-----------------
+    | t       |        4 |               3
+(1 row)
+
+=== 8. Transactions ===
+BEGIN
+UPDATE 4
+ inside_tx 
+-----------
+         5
+(1 row)
+
+ROLLBACK
+ after_rollback 
+----------------
+              1
+(1 row)
+
+BEGIN
+UPDATE 1
+SAVEPOINT
+DELETE 4
+ROLLBACK
+COMMIT
+ rows_left | ticket2 
+-----------+---------
+         4 |       2
+(1 row)
+
+=== 9. Indexes and query plans ===
+INSERT 0 200000
+ANALYZE
+-- before index
+                                                              QUERY PLAN                                                              
+--------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=5169.88..5172.18 rows=20 width=27) (actual time=10.091..12.900 rows=20 loops=1)
+   Buffers: shared hit=2704
+   ->  Gather Merge  (cost=5169.88..5309.26 rows=1212 width=27) (actual time=10.089..12.896 rows=20 loops=1)
+         Workers Planned: 1
+         Workers Launched: 1
+         Buffers: shared hit=2704
+         ->  Sort  (cost=4169.87..4172.90 rows=1212 width=27) (actual time=8.374..8.375 rows=20 loops=2)
+               Sort Key: created_at DESC
+               Sort Method: top-N heapsort  Memory: 26kB
+               Buffers: shared hit=2704
+               Worker 0:  Sort Method: top-N heapsort  Memory: 26kB
+               ->  Parallel Seq Scan on tickets  (cost=0.00..4137.62 rows=1212 width=27) (actual time=0.011..8.139 rows=1001 loops=2)
+                     Filter: (status = 'open'::text)
+                     Rows Removed by Filter: 99001
+                     Buffers: shared hit=2667
+ Planning:
+   Buffers: shared hit=34
+ Planning Time: 0.112 ms
+ Execution Time: 12.928 ms
+(19 rows)
+
+CREATE INDEX
+ANALYZE
+-- after partial index
+                                                                 QUERY PLAN                                                                  
+---------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.28..1.20 rows=20 width=27) (actual time=0.018..0.035 rows=20 loops=1)
+   Buffers: shared hit=19 read=2
+   ->  Index Scan using idx_tickets_open_recent on tickets  (cost=0.28..93.68 rows=2027 width=27) (actual time=0.017..0.032 rows=20 loops=1)
+         Buffers: shared hit=19 read=2
+ Planning:
+   Buffers: shared hit=22 read=1
+ Planning Time: 0.127 ms
+ Execution Time: 0.043 ms
+(8 rows)
+
+-- composite index: column order matters
+CREATE INDEX
+                                                QUERY PLAN                                                 
+-----------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.42..1.34 rows=5 width=77)
+   ->  Index Scan using idx_tickets_customer_created on tickets  (cost=0.42..12244.44 rows=66448 width=77)
+         Index Cond: (customer_id = 2)
+(3 rows)
+
+-- a function on the column hides it from a plain index
+CREATE INDEX
+ANALYZE
+                                   QUERY PLAN                                    
+---------------------------------------------------------------------------------
+ Index Scan using idx_tickets_title on tickets  (cost=0.42..8.44 rows=1 width=8)
+   Index Cond: (title = 'bulk 500'::text)
+(2 rows)
+
+                                QUERY PLAN                                 
+---------------------------------------------------------------------------
+ Gather  (cost=1000.00..5531.74 rows=1000 width=8)
+   Workers Planned: 1
+   ->  Parallel Seq Scan on tickets  (cost=0.00..4431.74 rows=588 width=8)
+         Filter: (lower(title) = 'bulk 500'::text)
+(4 rows)
+
+-- JSONB with a GIN index
+CREATE INDEX
+ANALYZE
+                                       QUERY PLAN                                        
+-----------------------------------------------------------------------------------------
+ Aggregate  (cost=1177.66..1177.67 rows=1 width=8)
+   ->  Bitmap Heap Scan on tickets  (cost=126.31..1176.70 rows=387 width=0)
+         Recheck Cond: (meta @> '{"channel": "phone"}'::jsonb)
+         ->  Bitmap Index Scan on idx_tickets_meta  (cost=0.00..126.21 rows=387 width=0)
+               Index Cond: (meta @> '{"channel": "phone"}'::jsonb)
+(5 rows)
+
+=== 10. Row-level security: the database enforces tenant isolation ===
+ALTER TABLE
+CREATE POLICY
+NOTICE:  role "app_reader" does not exist, skipping
+DROP ROLE
+CREATE ROLE
+GRANT
+GRANT
+BEGIN
+SET
+SET
+ customer_id 
+-------------
+           2
+(1 row)
+
+COMMIT

@@ -1,0 +1,8 @@
+99.00% allows  432.0 minutes down per 30 days
+99.90% allows   43.2 minutes down per 30 days
+99.99% allows    4.3 minutes down per 30 days
+web+db+model in series: 99.7502% -> 108 min
+with a second model region: 99.8500% -> 65 min
+replicas for 120 req/s at 15 req/s each: 13
+20 req/s with 0.2s latency => 4 requests in flight
+20 req/s with 4.0s latency => 80 requests in flight

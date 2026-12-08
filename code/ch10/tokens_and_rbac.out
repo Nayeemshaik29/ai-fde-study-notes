@@ -1,0 +1,5 @@
+reader                 valid; read=True write=False
+editor                 valid; read=True write=True
+token for another API  rejected: InvalidAudienceError
+wrong issuer           rejected: InvalidIssuerError
+expired                rejected: ExpiredSignatureError

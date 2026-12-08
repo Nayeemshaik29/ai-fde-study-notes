@@ -1,0 +1,11 @@
+--- webhook
+valid     202 {'status': 'accepted'}
+replayed  202 {'status': 'duplicate_ignored'}
+tampered  401 {'detail': 'bad signature'}
+old       401 {'detail': 'stale'}
+--- oauth client credentials, then retries
+  attempt 1: 429, waiting 1.00s
+  attempt 2: 503, waiting 0.50s
+final 200 [{'id': 1, 'total': 4999}]
+--- token bucket: 10 per second, burst 3
+8 calls took 0.5s

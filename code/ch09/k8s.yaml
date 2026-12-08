@@ -1,0 +1,39 @@
+# Kubernetes: run 3 copies, restart unhealthy ones, scale on CPU.
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: assistant-api }
+spec:
+  replicas: 3
+  selector: { matchLabels: { app: assistant-api } }
+  template:
+    metadata: { labels: { app: assistant-api } }
+    spec:
+      securityContext: { runAsNonRoot: true, runAsUser: 10001 }
+      containers:
+        - name: api
+          image: myregistry.example/assistant-api:1.0.0
+          ports: [{ containerPort: 8000 }]
+          resources:
+            requests: { cpu: 250m, memory: 256Mi }
+            limits: { memory: 512Mi }
+          readinessProbe: { httpGet: { path: /health, port: 8000 }, periodSeconds: 5 }
+          livenessProbe: { httpGet: { path: /health, port: 8000 }, initialDelaySeconds: 10 }
+          envFrom: [{ secretRef: { name: assistant-api-secrets } }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: assistant-api }
+spec:
+  selector: { app: assistant-api }
+  ports: [{ port: 80, targetPort: 8000 }]
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata: { name: assistant-api }
+spec:
+  scaleTargetRef: { apiVersion: apps/v1, kind: Deployment, name: assistant-api }
+  minReplicas: 3
+  maxReplicas: 10
+  metrics:
+    - type: Resource
+      resource: { name: cpu, target: { type: Utilization, averageUtilization: 70 } }

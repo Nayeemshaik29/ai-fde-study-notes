@@ -1,0 +1,27 @@
+dimensions=768  similarity to leave sentence=0.655  to VPN sentence=0.470
+chunks stored: 8
+
+query: holiday days that roll over to next year
+  vector   ['Annual leave', 'Sick leave', 'Claims']
+  keyword  ['Annual leave', 'Sick leave', 'Claims']
+  hybrid   ['Annual leave', 'Sick leave', 'Claims']
+
+query: VPN-809
+  vector   ['VPN', 'Passwords', 'Claims']
+  keyword  ['VPN']
+  hybrid   ['VPN', 'Passwords', 'Claims']
+
+Q: How many unused leave days can I carry forward?
+A: You can carry forward up to 5 unused days of annual leave.
+    sources given: [1] Annual leave, [2] Sick leave
+
+Q: What should I do if error VPN-809 appears?
+A: I don't know based on these documents.
+    sources given: [1] VPN, [2] Passwords
+
+Q: What is the company's stock price today?
+A: I don't know based on these documents. (nothing similar enough)
+
+vector   hit@3=1.00  MRR=1.00
+keyword  hit@3=0.75  MRR=0.75
+hybrid   hit@3=1.00  MRR=0.94

@@ -1,0 +1,18 @@
+--- merge makes a conflict
+<<<<<<< HEAD
+timeout=60
+=======
+timeout=10
+>>>>>>> feature/faster
+--- history
+*   <sha> Merge feature/faster, agree on 20
+|\  
+| * <sha> Lower timeout
+* | <sha> Raise timeout for slow vendor
+|/  
+* <sha> Add config
+--- undo a shared commit safely with revert
+timeout=60
+--- bisect finds the commit that broke a check
+<sha> is the first bad commit
+first bad: change 4

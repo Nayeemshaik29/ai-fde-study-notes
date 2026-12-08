@@ -1,0 +1,12 @@
+VNet 10.20.0.0/16: 65536 addresses, private=True
+web                10.20.0.0/24   usable in Azure: 251  first host 10.20.0.1  last host 10.20.0.254
+app                10.20.1.0/24   usable in Azure: 251  first host 10.20.1.1  last host 10.20.1.254
+data               10.20.2.0/24   usable in Azure: 251  first host 10.20.2.1  last host 10.20.2.254
+private-endpoints  10.20.3.0/24   usable in Azure: 251  first host 10.20.3.1  last host 10.20.3.254
+10.20.1.25 -> app
+10.20.2.9 -> data
+10.21.0.1 -> outside the plan
+overlaps customer office: True
+web -> app : Allow (rule 100)
+data -> app: Deny (rule 200)
+internet SSH: Deny (rule 65500)

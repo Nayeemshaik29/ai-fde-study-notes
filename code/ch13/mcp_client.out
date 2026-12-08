@@ -1,0 +1,5 @@
+protocol version: 2026-07-28
+tool: get_ticket - Return status and title of one support ticket, for example T-1.
+  input schema: {'ticket_id': {'title': 'Ticket Id', 'type': 'string'}}
+call result: {'status': 'open', 'title': 'VPN keeps dropping'}
+resource: Escalate to level 2 if a ticket is open for more than 24 hours.

@@ -1,0 +1,5 @@
+string formatting returned 2 rows; parameters returned 0
+transfer refused and rolled back
+balances: [(100,), (100,)]
+FOR UPDATE=False: results=['paid', 'paid'] final=40
+FOR UPDATE=True: results=['paid', 'refused'] final=40

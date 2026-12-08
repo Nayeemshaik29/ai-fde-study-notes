@@ -1,0 +1,12 @@
+Ticket('Login down', sev=1) BugTicket('NPE', sev=2) 2
+email: hi | echo: ping
+4999 True
+created#7
+ok: {'id': 5}
+  audit: looked up 5
+retry later: CRM did not answer in 2.0s | cause: socket timed out
+  audit: looked up 0
+caller bug: id must be positive
+  audit: looked up -1
+sleep took 23 ms
+not a number

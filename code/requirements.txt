@@ -1,0 +1,30 @@
+# Versions used when these notes were written (2026-12-08)
+fastapi==0.165.2
+uvicorn[standard]
+pydantic==2.14.4
+pydantic-settings
+sqlalchemy==2.1.10
+psycopg[binary]==3.3.10
+pytest==9.2.0
+pytest-asyncio
+httpx
+pyjwt==2.15.1
+pwdlib[argon2]
+python-multipart
+openai==3.66.0
+mcp[cli]==2.3.0
+numpy
+tiktoken
+tenacity
+opentelemetry-sdk
+boto3==1.44.20
+bedrock-agentcore==1.30.0
+agent-framework-core==1.27.0
+agent-framework-foundry==2.0.0
+cryptography
+azure-ai-projects==2.11.0
+azure-identity==1.27.1
+# optional, only for the UNTESTED evaluation snippet in chapter 16:
+# azure-ai-evaluation==1.18.12
+# Chapter 22 (pre-release; install with: pip install --pre agent-framework-foundry-hosting)
+# agent-framework-foundry-hosting==1.0.0b261208

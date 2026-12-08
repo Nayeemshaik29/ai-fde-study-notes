@@ -1,0 +1,21 @@
+ready: dist/foundry
+ready: dist/bedrock
+./bedrock/app.py
+./bedrock/core.py
+./bedrock/policies/returns.md
+./bedrock/policies/shipping.md
+./bedrock/requirements.txt
+./bedrock/support/__init__.py
+./bedrock/support/audit.py
+./bedrock/support/db.py
+./bedrock/support/service.py
+./foundry/azure.yaml
+./foundry/core.py
+./foundry/main.py
+./foundry/policies/returns.md
+./foundry/policies/shipping.md
+./foundry/pyproject.toml
+./foundry/support/__init__.py
+./foundry/support/audit.py
+./foundry/support/db.py
+./foundry/support/service.py

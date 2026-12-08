@@ -1,0 +1,6 @@
+$ curl -s http://127.0.0.1:8914/ping
+{"status":"Healthy","time_of_last_update":1796745966}
+$ curl -s -X POST http://127.0.0.1:8914/invocations -d '{"prompt":"Where is order A100?"}'
+{"result": "I don't have any information about an order A100, as I don't have any order data."}
+$ empty payload
+{"error": "prompt is required"}

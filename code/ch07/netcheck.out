@@ -1,0 +1,8 @@
+1) DNS
+104.20.23.154
+172.66.147.243
+2) TCP
+Connection to example.com port 443 [tcp/https] succeeded!
+port 443 open
+3) HTTP
+status=200 tls_verify=0 total=0.167408s

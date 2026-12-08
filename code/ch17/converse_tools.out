@@ -1,0 +1,2 @@
+  tool get_order_status({'order_id': 'A100'}) -> shipped
+Order A100 has shipped.

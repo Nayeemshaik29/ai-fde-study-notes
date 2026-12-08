@@ -1,0 +1,6 @@
+Q: Where is order A100?
+  [tool] get_order_status(A100)
+A: Order A100 is currently being shipped and is expected to arrive on December 11.
+Q: And what about B200?
+  [tool] get_order_status(B200)
+A: Order B200 is currently in processing and its status has not been updated yet.

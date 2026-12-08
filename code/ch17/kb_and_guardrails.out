@@ -1,0 +1,2 @@
+retrieved: [(0.81, 'Annual leave is 18 days.')]
+guardrail: (True, 'Sorry, I cannot share personal data.')

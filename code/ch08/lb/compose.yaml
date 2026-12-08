@@ -1,0 +1,14 @@
+name: fdenotes-lb
+x-app: &app
+  image: python:3.13-alpine
+  volumes: ["./server.py:/server.py:ro"]
+  command: python /server.py
+
+services:
+  app1: { <<: *app, environment: { NAME: app1 } }
+  app2: { <<: *app, environment: { NAME: app2 } }
+  lb:
+    image: nginx:latest
+    volumes: ["./nginx.conf:/etc/nginx/nginx.conf:ro"]
+    ports: ["127.0.0.1:8913:80"]
+    depends_on: [app1, app2]

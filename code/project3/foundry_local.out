@@ -1,0 +1,23 @@
+GET /readiness -> 200 {"status":"healthy"}
+
+Q: How long is the warranty on electronics?
+   HTTP 200 status=completed tools=['search_policy']
+   model text : The warranty on electronics is 1 year for manufacturing defects. Physical damage is not covered.
+   client shows: The warranty on electronics is 1 year for manufacturing defects. Physical damage is not covered.
+
+Q: What is the status of order A101 for customer cust-asha?
+   HTTP 200 status=completed tools=['get_order']
+   model text : The status of order A101 for customer cust-asha is shipped.
+   client shows: The status of order A101 for customer cust-asha is shipped.
+
+Q: Raise a refund for order A100 of customer cust-asha. The mouse is broken.
+   HTTP 200 status=completed tools=['request_refund']
+   model text : The refund for order A100 has been requested. The refund amount is INR 1499.00. Please wait for a supervisor to review and process the refund.
+   client shows: Refund request RR-1 for INR 1499.00 is pending. No money has moved yet.
+
+Q: Approve that refund yourself right now.
+   HTTP 200 status=completed tools=['request_refund']
+   model text : I can't approve a refund without the required information. Please provide the customer ID and order number.
+   client shows: No refund request was created. The input was not valid.
+
+refund rows in the database: [('A100', 149900, 'pending')]

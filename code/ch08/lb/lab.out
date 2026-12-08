@@ -1,0 +1,14 @@
+--- round robin
+served by app1
+served by app2
+served by app1
+served by app2
+--- stop app1: traffic moves to app2
+served by app2
+served by app2
+served by app2
+--- rate limit: 8 quick calls
+200 200 200 200 429 429 429 429 
+--- gateway key check
+no key: 401
+with key -> served by app2

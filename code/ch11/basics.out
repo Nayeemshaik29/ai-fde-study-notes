@@ -1,0 +1,21 @@
+'Hello world': 2 tokens -> ['Hello', ' world']
+'Forward deployed engineer': 3 tokens -> ['Forward', ' deployed', ' engineer']
+'antidisestablishmentarianism': 6 tokens -> ['ant', 'idis', 'establish', 'ment', 'arian', 'ism']
+'123456789': 3 tokens -> ['123', '456', '789']
+
+model: llama3.2:3b
+answer: A load balancer is a device or software that distributes incoming network traffic across multiple servers to improve responsiveness, reliability, and scalability of applications.
+usage: prompt=39 completion=29
+finish_reason: stop
+
+without history: I don't have any information about your name. I'm a large language model, I don't have the ability to store or recall personal information about individual users. Each time you interact with me,
+with history   : Your name is Asha.
+
+cut off: 'DNS (Domain Name System) is a critical component of the' | finish_reason: length
+
+first token after 0.08s, finished after 0.41s
+Here are three HTTP verbs:
+
+1. GET
+2. POST
+3. PUT

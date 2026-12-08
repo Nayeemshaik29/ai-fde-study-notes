@@ -1,0 +1,17 @@
+--- build and start
+api: running (healthy)
+db: running (healthy)
+--- call the API twice
+{"visits":1}
+{"visits":2}
+--- remove containers, keep the volume, start again
+{"visits":3}
+--- service name resolves inside the network
+db -> resolved
+--- runs as non-root
+10001
+--- push to and pull from a throwaway local registry
+1.0: digest: sha256:<digest> size: 856
+localhost:5001/visits:1.0
+--- cleanup (only what this lab created)
+done

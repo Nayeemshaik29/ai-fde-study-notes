@@ -1,0 +1,11 @@
+
+TASK: What is the status of order B200?
+  trace: ('get_order', '{"order_id":"B200"}', {'status': 'processing', 'total': 9000, 'refunded': False})
+  answer: The current status of order B200 is "processing". The total amount of the order is $9,000.00. As of now, there is no refund status available, as the order has not been completed.
+
+TASK: Order A100 arrived broken. Please refund it.
+  trace: ('refund_order', '{"order_id":"A100","reason":"Order arrived broken"}', {'status': 'waiting_for_human_approval'})
+  waiting for approval: {'name': 'refund_order', 'args': {'order_id': 'A100', 'reason': 'Order arrived broken'}}
+  approved -> refund_order {'order_id': 'A100', 'reason': 'Order arrived broken'} -> {'refunded': 1200}
+
+A100 after: {'status': 'delivered', 'total': 1200, 'refunded': True}

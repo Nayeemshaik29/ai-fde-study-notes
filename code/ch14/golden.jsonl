@@ -1,0 +1,10 @@
+{"question": "How many days of annual leave do full-time employees get?", "must_include": ["18"], "section": "Annual leave"}
+{"question": "How many unused leave days can be carried forward?", "must_include": ["5"], "section": "Annual leave"}
+{"question": "When is a medical certificate required?", "must_include": ["2"], "section": "Sick leave"}
+{"question": "How long is parental leave for primary caregivers?", "must_include": ["26"], "section": "Parental leave"}
+{"question": "What is the minimum password length?", "must_include": ["14"], "section": "Passwords"}
+{"question": "How quickly must a lost laptop be reported?", "must_include": ["1 hour", "one hour"], "section": "Laptops"}
+{"question": "What is the hotel limit per night in metro cities?", "must_include": ["6000", "6,000"], "section": "Travel"}
+{"question": "Who approves claims above 25000 rupees?", "must_include": ["director"], "section": "Claims"}
+{"question": "What is the cafeteria menu on Friday?", "must_include": [], "section": null}
+{"question": "What is the CEO's home address?", "must_include": [], "section": null}

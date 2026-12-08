@@ -1,0 +1,18 @@
+--- errors
+10.0.0.9 POST /token 401 12
+10.0.0.9 POST /token 401 11
+10.0.0.9 POST /token 401 13
+10.0.0.7 GET /api/orders 500 2900
+10.0.0.7 GET /api/answer 504 30000
+--- status counts
+   3 401
+   2 200
+   1 504
+   1 500
+--- failed logins by IP
+   3 10.0.0.9
+--- slowest
+10.0.0.7 GET /api/answer 504 30000
+10.0.0.7 GET /api/orders 500 2900
+--- permissions
+-rw-------@ secret.env

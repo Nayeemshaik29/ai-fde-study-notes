@@ -1,0 +1,5 @@
+sequential: 0.6s
+concurrent: 0.3s
+6 jobs, 2 at a time: 0.3s, 6 results
+timed out, use fallback
+{'blocking': 0.6, 'to_thread': 0.3}

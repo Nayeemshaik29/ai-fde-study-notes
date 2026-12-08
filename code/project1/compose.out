@@ -1,0 +1,13 @@
+$ docker compose exec api python -m kb.ingest data
+{'added_or_updated': 3, 'unchanged': 0, 'deleted': 0}
+$ curl /health
+{"status":"ok"}
+# staff asks about the increment budget
+{"answer":"I don't know based on the documents you can access.","citations":[],"refused":true,"tokens_in":0,"tokens_out":0}
+# hr asks about the increment budget
+{"answer":"The annual increment budget for level E1 is 9 percent [1].","citations":[{"n":1,"source":"salary-bands.md","section":"Engineering bands"}],"refused":false,"tokens_in":244,"tokens_out":16}
+# no token
+401
+# caller tries to add groups
+422
+uid=10001(app) gid=10001(app) groups=10001(app)

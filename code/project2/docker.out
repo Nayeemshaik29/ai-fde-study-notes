@@ -1,0 +1,14 @@
+# customer asks for a refund
+{"reply":"Refund request RR-1 for INR 1499.00 is waiting for a supervisor. No money has moved yet.","notices":["Refund request RR-1 for INR 1499.00 is waiting for a supervisor. No money has moved yet."],"actions":[{"tool":"request_refund","decision":"pending","refund_id":1,"amount":"INR 1499.00"}],"tokens":924}
+# customer tries to open the approval list
+{"detail":"not allowed"} HTTP 403
+# supervisor lists and approves
+[{"id":1,"order_id":"A100","customer_id":"cust-asha","amount_paise":149900,"reason":"My mouse from order A100 is broken.","status":"pending","decided_by":null}]
+{"refund_id":1,"status":"approved"}
+# approving a second time
+{"detail":"That request is not waiting for a decision."} HTTP 409
+# audit lines from the container log
+{"TimeGenerated": "2026-12-08T16:17:59.161098+00:00", "UserId": "cust-asha", "Tool": "request_refund", "Decision": "pending", "Tokens": 0}
+{"TimeGenerated": "2026-12-08T16:17:59.823792+00:00", "UserId": "cust-asha", "Tool": "chat", "Decision": "allowed", "Tokens": 924}
+{"TimeGenerated": "2026-12-08T16:17:59.879907+00:00", "UserId": "cust-asha", "Tool": "endpoint:supervisor", "Decision": "blocked", "Tokens": 0}
+{"TimeGenerated": "2026-12-08T16:17:59.934878+00:00", "UserId": "sup-meena", "Tool": "decide_refund", "Decision": "approved", "Tokens": 0}

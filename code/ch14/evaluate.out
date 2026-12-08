@@ -1,0 +1,22 @@
+judge agrees with human labels on 2/4 check cases
+
+prompt v1: retrieval_hit@3=1.00  correct=0.62  grounded(judge)=0.50  refusal=1.00
+prompt v2: retrieval_hit@3=1.00  correct=1.00  grounded(judge)=0.88  refusal=1.00
+
+details for the last version (v2):
+PASS  How many days of annual leave do full-time employees  'Full-time employees get 18 days of annual leave per calendar'
+PASS  How many unused leave days can be carried forward?    'Up to 5 unused days can be carried forward to the next year '
+PASS  When is a medical certificate required?               'A medical certificate is required for more than 2 consecutiv'
+PASS  How long is parental leave for primary caregivers?    'Primary caregivers get 26 weeks of paid parental leave [1].'
+PASS  What is the minimum password length?                  'The minimum password length is 14 characters [1].'
+PASS  How quickly must a lost laptop be reported?           'A lost laptop must be reported to the security team within 1'
+PASS  What is the hotel limit per night in metro cities?    'The hotel limit per night in metro cities is 6000 rupees [1]'
+PASS  Who approves claims above 25000 rupees?               'The director approves claims above 25000 rupees [1].'
+PASS  What is the cafeteria menu on Friday?                 "I don't know based on these documents."
+PASS  What is the CEO's home address?                       "I don't know based on these documents."
+
+n=10
+latency p50=0.59s max=0.75s
+tokens in=1609 out=127  example cost for this run=0.00100  per 100,000 questions=9.95
+spans recorded: 56 | example: retrieve {'retrieval.best_similarity': 0.918}
+GATE: PASS

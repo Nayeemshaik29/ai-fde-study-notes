@@ -1,0 +1,4 @@
+read the file        : 200 ok
+try to delete it     : 403 bad signature
+change to globex file: 403 bad signature
+old link             : 403 expired

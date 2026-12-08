@@ -1,0 +1,14 @@
+str int NoneType
+['billing', 'login'] high unassigned
+billing billing ['billing', 'login'] knaB emcA
+'Acme Bank' has 42 tickets, SLA 4.5h
+[1, 2, 3] True True
+260
+30.5 {'currency': 'INR'}
+bad: ['a', 'b'] | good: ['b']
+1 billing; 2 login; 3 billing; 
+id=101 priority=high 
+gave up after 3
+[0, 4, 16, 36, 64] {'billing': 2, 'login': 1} 19
+['forwar', 'd depl', 'oyed']
+page on-call for 101

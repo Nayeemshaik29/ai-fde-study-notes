@@ -1,0 +1,35 @@
+name: fdenotes-demo
+
+services:
+  api:
+    build: .
+    image: fdenotes/visits:1.0
+    ports:
+      - "127.0.0.1:8912:8000"          # host:container, bound to this machine only
+    environment:
+      DATABASE_URL: postgresql://app:${DB_PASSWORD:?set DB_PASSWORD}@db:5432/app
+    depends_on:
+      db:
+        condition: service_healthy     # wait until the database accepts connections
+    networks: [frontend, backend]
+
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
+      POSTGRES_DB: app
+    volumes:
+      - dbdata:/var/lib/postgresql/data     # named volume survives container removal
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U app -d app"]
+      interval: 3s
+      retries: 20
+    networks: [backend]                # no published port: only the api can reach it
+
+volumes:
+  dbdata:
+
+networks:
+  frontend:
+  backend:
